@@ -1,3 +1,48 @@
+# PataFundi
+
+PataFundi — a service marketplace built with Next.js (app dir), TypeScript, Tailwind, and Supabase.
+
+Quick start
+
+1. Copy environment variables into a `.env.local` file at the project root:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+```
+
+2. Install and run:
+
+```powershell
+npm install
+npm run dev
+```
+
+3. Run the SQL in `supabase/schema.sql` (and `supabase/rls.sql`) in your Supabase project's SQL editor to create tables and sample data.
+
+Notes
+
+- Auth uses Supabase Auth. The app sets a simple `pata_role` httpOnly cookie after login to enable lightweight middleware checks.
+- For production you should secure cookies, rotate service role keys, and tighten RLS policies.
+
+Quick checklist
+
+- Install dependencies: `npm install`
+- Create `.env.local` from `.env.example` and fill with Supabase keys
+- Run SQL scripts in Supabase SQL editor: `supabase/schema.sql` then `supabase/rls.sql`
+- Start dev server:
+
+```powershell
+$env:NEXT_FORCE_NO_TURBOPACK=1; npm run dev
+```
+
+If you prefer Turbopack, omit the environment variable; on some Windows setups Turbopack can panic — using the env var forces Next to use webpack which is more stable here.
+
+Security & production notes
+
+- RLS policies in `supabase/rls.sql` are intentionally permissive for a demo; please harden them for production.
+- Use server-side verification for sensitive operations and avoid exposing service role key to the browser.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
